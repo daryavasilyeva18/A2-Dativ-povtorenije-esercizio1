@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lezione 1 (paragrafo 1.1) — La funzione del destinatario</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-color: #1f2937;
+      --muted-color: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #d1d5db;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #b91c1c;
+    }
+
+    html {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 2.1;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .score-badge {
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      background: #eff6ff;
+      color: var(--primary);
+      border-radius: 0.4rem;
+      border: 1px solid #bfdbfe;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 1.25rem;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    ol.task-list {
+      margin: 0;
+      padding-left: 1.4rem;
+    }
+
+    ol.task-list li {
+      margin-bottom: 0.85rem;
+      overflow-wrap: break-word;
+    }
+
+    .blank-wrapper {
+      display: inline;
+    }
+
+    select.blank {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid #9ca3af;
+      border-radius: 0.35rem;
+      background-color: #ffffff;
+      color: var(--text-color);
+      cursor: pointer;
+      max-width: 100%;
+      vertical-align: baseline;
+    }
+
+    select.blank:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    select.blank.is-correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    select.blank.is-wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .status-mark {
+      font-weight: 700;
+      margin-left: 0.2rem;
+      margin-right: 0.2rem;
+    }
+
+    .status-mark.ok {
+      color: var(--correct-text);
+    }
+
+    .status-mark.err {
+      color: var(--wrong-text);
+    }
+
+    .hint {
+      color: var(--text-color);
+      font-style: normal;
+      margin-left: 0.15rem;
+    }
+
+    .card-footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      select.blank {
+        width: 100%;
+        display: block;
+        margin: 0.25rem 0;
+      }
+      .hint {
+        display: inline-block;
+        margin-bottom: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">Lezione 1 (1.1) — La funzione del destinatario</div>
+  <div class="controls">
+    <button type="button" onclick="changeFont(-2)" aria-label="Riduci carattere">A−</button>
+    <button type="button" onclick="changeFont(2)" aria-label="Ingrandisci carattere">A+</button>
+    <button type="button" class="primary" onclick="checkAll()">Verifica</button>
+    <button type="button" onclick="resetAll()">Azzera</button>
+    <span class="score-badge" id="total-score">Punteggio: 0 / 14</span>
+  </div>
+</header>
+
+<main>
+  <h1>Completa le frasi scegliendo tra le tre opzioni la forma corretta della parola indicata tra parentesi.</h1>
+
+  <section class="card">
+    <h2>Esercizio 1. La funzione del destinatario (paragrafo 1.1)</h2>
+    <ol class="task-list">
+      <li>
+        Друзья решили подарить
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Марине">
+            <option value=""></option>
+            <option value="Марина">Марина</option>
+            <option value="Марину">Марину</option>
+            <option value="Марине">Марине</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Марина)</span> на день рождения сертификат в спа-салон.
+      </li>
+      <li>
+        Наша фирма дарит большую скидку
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="каждому новому клиенту">
+            <option value=""></option>
+            <option value="каждый новый клиент">каждый новый клиент</option>
+            <option value="каждому новому клиенту">каждому новому клиенту</option>
+            <option value="каждого нового клиента">каждого нового клиента</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(каждый новый клиент)</span>.
+      </li>
+      <li>
+        Наташа часто звонит
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="сыну">
+            <option value=""></option>
+            <option value="сына">сына</option>
+            <option value="сыну">сыну</option>
+            <option value="сыном">сыном</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(сын)</span> в Германию.
+      </li>
+      <li>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Нашему городу">
+            <option value=""></option>
+            <option value="Наш город">Наш город</option>
+            <option value="Нашего города">Нашего города</option>
+            <option value="Нашему городу">Нашему городу</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Наш город)</span> вернули старое название.
+      </li>
+      <li>
+        Глеб отправил
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Виктории">
+            <option value=""></option>
+            <option value="Викторию">Викторию</option>
+            <option value="Виктории">Виктории</option>
+            <option value="Викторией">Викторией</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Виктория)</span> 5 сообщений, но она
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="ему">
+            <option value=""></option>
+            <option value="его">его</option>
+            <option value="ему">ему</option>
+            <option value="им">им</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(он)</span> так и не ответила.
+      </li>
+      <li>
+        Андрей так и не объяснил
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Татьяне и Олегу">
+            <option value=""></option>
+            <option value="Татьяну и Олега">Татьяну и Олега</option>
+            <option value="Татьяне и Олегу">Татьяне и Олегу</option>
+            <option value="Татьяна и Олег">Татьяна и Олег</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Татьяна и Олег)</span>, почему он опоздал на встречу.
+      </li>
+      <li>
+        Антон три часа объяснял
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="бабушке">
+            <option value=""></option>
+            <option value="бабушку">бабушку</option>
+            <option value="бабушки">бабушки</option>
+            <option value="бабушке">бабушке</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(бабушка)</span>, как работать в программе Word.
+      </li>
+      <li>
+        Врач посоветовал
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Николаю">
+            <option value=""></option>
+            <option value="Николая">Николая</option>
+            <option value="Николаю">Николаю</option>
+            <option value="Николаем">Николаем</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Николай)</span> бросить курить.
+      </li>
+      <li>
+        Почему Наташа решила посмотреть этот фильм? — Это я посоветовал
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="ей">
+            <option value=""></option>
+            <option value="её">её</option>
+            <option value="ей">ей</option>
+            <option value="она">она</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(она)</span> посмотреть
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="его">
+            <option value=""></option>
+            <option value="ему">ему</option>
+            <option value="его">его</option>
+            <option value="он">он</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(он)</span>.
+      </li>
+      <li>
+        Откуда у
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="тебя">
+            <option value=""></option>
+            <option value="тебя">тебя</option>
+            <option value="тебе">тебе</option>
+            <option value="ты">ты</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(ты)</span> эти часы? —
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="Мне">
+            <option value=""></option>
+            <option value="Меня">Меня</option>
+            <option value="Мне">Мне</option>
+            <option value="Мной">Мной</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(Я)</span>
+        <span class="blank-wrapper">
+          <select class="blank" data-answer="их">
+            <option value=""></option>
+            <option value="им">им</option>
+            <option value="их">их</option>
+            <option value="они">они</option>
+          </select><span class="status-mark"></span>
+        </span>
+        <span class="hint">(они)</span> муж подарил.
+      </li>
+    </ol>
+    <div class="card-footer">
+      <button type="button" class="primary" onclick="checkAll()">Verifica risposte</button>
+      <button type="button" onclick="resetAll()">Azzera</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  let currentFontSize = 18;
+
+  function changeFont(delta) {
+    currentFontSize = Math.min(32, Math.max(14, currentFontSize + delta));
+    document.documentElement.style.fontSize = currentFontSize + 'px';
+  }
+
+  function checkAll() {
+    const selects = document.querySelectorAll('select.blank');
+    let correct = 0;
+
+    selects.forEach(sel => {
+      const expected = sel.getAttribute('data-answer');
+      const mark = sel.nextElementSibling;
+      sel.classList.remove('is-correct', 'is-wrong');
+
+      if (sel.value === expected) {
+        sel.classList.add('is-correct');
+        mark.textContent = '✓';
+        mark.className = 'status-mark ok';
+        correct++;
+      } else {
+        sel.classList.add('is-wrong');
+        mark.textContent = '✗';
+        mark.className = 'status-mark err';
+      }
+    });
+
+    document.getElementById('total-score').textContent = `Punteggio: ${correct} / ${selects.length}`;
+  }
+
+  function resetAll() {
+    const selects = document.querySelectorAll('select.blank');
+    selects.forEach(sel => {
+      sel.value = '';
+      sel.classList.remove('is-correct', 'is-wrong');
+      const mark = sel.nextElementSibling;
+      mark.textContent = '';
+      mark.className = 'status-mark';
+    });
+    document.getElementById('total-score').textContent = `Punteggio: 0 / ${selects.length}`;
+  }
+</script>
+
+</body>
+</html>
